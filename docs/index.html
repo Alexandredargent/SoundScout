@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SoundScout — Find which Windows app made a sound</title>
+<meta name="description" content="See which Windows app just played audio. Check the last minute of playback, identify a peak and mute an individual session. Portable and local.">
+<meta name="theme-color" content="#090f18">
+<link rel="canonical" href="https://alexandredargent.github.io/SoundScout/">
+<meta property="og:title" content="SoundScout — What made that sound?">
+<meta property="og:description" content="Identify and mute the Windows app you just heard.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexandredargent.github.io/SoundScout/">
+<meta property="og:image" content="https://alexandredargent.github.io/SoundScout/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main">
+<a class="brand" href="./"><img src="icon.png" width="36" height="36" alt="">SoundScout</a>
+<a href="#guide">Quick guide</a><a href="#faq">FAQ</a>
+<a class="source" href="https://github.com/Alexandredargent/SoundScout">GitHub <span aria-hidden="true">↗</span></a>
+</nav></header>
+<main>
+<section class="hero wrap" aria-labelledby="headline">
+<div class="intro">
+<p class="label"><i></i> Windows audio monitor</p>
+<h1 id="headline">What made<br><em>that sound?</em></h1>
+<p class="desc">Find the app you just heard, even after it goes quiet. Look back 60 seconds and mute the session with one click.</p>
+<div class="actions">
+<a class="button" href="https://github.com/Alexandredargent/SoundScout/releases/latest/download/SoundScout.exe">
+<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8.4v8.4H1zm9.6 0H19v8.4h-8.4zM1 10.6h8.4V19H1zm9.6 0H19V19h-8.4z"/></svg>Download for Windows</a>
+<a class="notes" href="https://github.com/Alexandredargent/SoundScout/releases/latest">Release notes ↗</a></div>
+<p class="small">Windows 10 &amp; 11 · x64 · Portable EXE · Unsigned</p>
+</div>
+<figure>
+<div class="screen"><img id="shot" src="preview.png" width="752" height="760" alt="Full view with peak history and five example audio sessions"></div>
+<figcaption>
+<div class="toggle" role="group" aria-label="Preview mode" hidden>
+<button type="button" aria-pressed="true" data-view="full">Full view</button>
+<button type="button" aria-pressed="false" data-view="compact">Compact</button>
+</div>
+<span id="caption">Sample sessions</span>
+</figcaption>
+</figure>
+</section>
+<section class="guide wrap" id="guide">
+<p class="label">Quick guide</p>
+<h2>Catch the next mystery sound.</h2>
+<ol>
+<li><span>01</span><h3>Leave SoundScout open</h3><p>Run the downloaded EXE. The graph starts tracking playback levels across your outputs. Pin the window with <kbd>Ctrl</kbd> + <kbd>T</kbd>.</p></li>
+<li><span>02</span><h3>Check the last minute</h3><p>Choose <strong>Recent</strong> after you hear a sound. Hover over a peak to see which session was loudest at that moment.</p></li>
+<li><span>03</span><h3>Mute just that session</h3><p>Check the app name and output, then click <strong>Mute</strong>. You can reverse it in <strong>Muted</strong>. Windows may remember the setting after you close SoundScout.</p></li>
+</ol>
+</section>
+<section class="faq wrap" id="faq">
+<div><p class="label">FAQ</p><h2>Good to know</h2></div>
+<div>
+<details open><summary>Does it record audio?</summary><p>No. SoundScout reads playback meters and app information from Windows. It keeps the last minute of peaks and names in memory, never uses your microphone and never uploads session data.</p></details>
+<details><summary>What do I need to run it?</summary><p>Use 64-bit Windows 10 or 11 with .NET Framework 4.8 or later. No installer is needed. This build is unsigned, so Windows may display a warning. You can compare the EXE’s SHA-256 hash with SHA256SUMS.txt on the <a href="https://github.com/Alexandredargent/SoundScout/releases/latest">release page</a> or <a href="https://github.com/Alexandredargent/SoundScout#build-and-test">build from source</a>.</p></details>
+<details><summary>Why is an app missing or listed twice?</summary><p>Windows can give an app several playback sessions. Protected streams and very brief sounds can be missed. Press <kbd>F5</kbd> to refresh devices. If Windows hides an icon, SoundScout shows an initial instead.</p></details>
+<details><summary>Which keyboard shortcuts can I use?</summary>
+<dl><dt>Compact view</dt><dd>Ctrl + M</dd><dt>Always on top</dt><dd>Ctrl + T</dd><dt>Find a session</dt><dd>Ctrl + F</dd><dt>Close search</dt><dd>Esc</dd><dt>All / Playing / Recent / Muted</dt><dd>Ctrl + 1–4</dd><dt>Rescan outputs</dt><dd>F5</dd></dl></details>
+<details><summary>How can I report a problem?</summary><p><a href="https://github.com/Alexandredargent/SoundScout/issues">Open a GitHub issue</a> with your Windows version and the steps to reproduce it. Hide private app names, file paths and process IDs in any screenshots or logs.</p></details>
+</div></section>
+</main>
+<footer class="wrap"><a class="brand" href="./"><img src="icon.png" width="26" height="26" alt="">SoundScout</a><a href="https://github.com/Alexandredargent/SoundScout">Source code ↗</a><a href="https://github.com/Alexandredargent/SoundScout/releases/latest">Downloads ↗</a></footer>
+<script>
+const toggle = document.querySelector('.toggle')
+const shot = document.querySelector('#shot')
+toggle.hidden = false
+for (const button of toggle.children) {
+  button.onclick = () => {
+    const mini = button.dataset.view === 'compact'
+    for (const item of toggle.children) item.setAttribute('aria-pressed',String(item===button))
+    shot.src = mini ? 'compact.png' : 'preview.png'
+    shot.classList.toggle('mini',mini)
+    shot.alt = mini ? 'Compact view with four example playback sessions' : 'Full view with peak history and five example audio sessions'
+  }
+}
+</script>
+</body></html>

@@ -1,14 +1,12 @@
-<img src="assets/SoundScout.png" width="72" alt="SoundScout icon">
+[![SoundScout — What made that sound? Full Windows app preview with simulated audio sessions](docs/share.png)](https://alexandredargent.github.io/SoundScout/)
 
 # SoundScout
 
 Find the Windows app that just made a sound. See playback levels across your headphones, speakers and other outputs, then mute the specific session you choose.
 
-**[Download the latest Windows release](https://github.com/Alexandredargent/SoundScout/releases/latest)**
+**[Download SoundScout.exe](https://github.com/Alexandredargent/SoundScout/releases/latest/download/SoundScout.exe)** · [Website and quick guide](https://alexandredargent.github.io/SoundScout/) · [Release notes and checksums](https://github.com/Alexandredargent/SoundScout/releases/latest)
 
-Run `SoundScout.exe` on 64-bit Windows 10 or 11 with .NET Framework 4.8 or later. The application is portable. The icon is built into the executable.
-
-![SoundScout showing a minute of playback levels, volume meters and five sample sessions](docs/preview.png)
+Run `SoundScout.exe` on 64-bit Windows 10 or 11 with .NET Framework 4.8 or later. The application is portable and unsigned. Windows may show a warning. The icon is built into the executable.
 
 *The preview uses fictional apps and simulated readings. The live window shows your own Windows playback sessions.*
 
